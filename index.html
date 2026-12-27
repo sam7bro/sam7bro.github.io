@@ -1,311 +1,61 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discover Places</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
-
-    <!-- Google AdSense Publisher Account -->
-    <meta name="google-adsense-account" content="ca-pub-7136110980206454">
-
-    <!-- Google AdSense Main Script (Keep Only Once) -->
-    <script async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7136110980206454"
-        crossorigin="anonymous">
-    </script>
-
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6500b8">
+  <title>S.K.U Campus App | Sri Krishnadevaraya University</title>
+  <meta name="description" content="Explore Sri Krishnadevaraya University with the S.K.U Campus App. Discover campus places, directions and useful university information.">
+  <meta name="google-adsense-account" content="ca-pub-7136110980206454">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7136110980206454" crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+  <style>
+    :root{--purple:#6500b8;--purple2:#9600ff;--purple3:#c266ff;--ink:#17102a;--muted:#655b72;--pale:#f5ebff;--line:#eadcf8;--white:#fff;--shadow:0 12px 34px rgba(74,0,130,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+    .site-header{height:76px;padding:0 clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 3px 18px rgba(38,0,70,.07)}
+    .brand{display:flex;align-items:center;gap:12px;min-width:260px}.brand img{width:48px;height:52px;object-fit:contain}.brand-name{font-size:22px;font-weight:900;color:var(--purple);letter-spacing:-.7px}.brand-sub{font-size:13px;font-weight:600;margin-top:2px}
+    .main-nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px);font-size:13px;font-weight:650}.main-nav a{padding:11px 2px;white-space:nowrap}.main-nav a:hover{color:var(--purple2)}.main-nav .nav-active{background:var(--purple2);color:#fff;padding:10px 21px;border-radius:30px}.contact-pill,.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--purple);color:#fff;padding:13px 21px;border-radius:28px;font-weight:750;border:0;cursor:pointer;box-shadow:0 7px 18px rgba(101,0,184,.2)}.contact-pill:hover,.primary-btn:hover{background:#4e008e}.mobile-menu-btn{display:none;border:0;background:var(--pale);color:var(--purple);border-radius:12px;padding:9px}
+    .hero{min-height:470px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;padding:52px clamp(22px,5vw,72px);background:linear-gradient(110deg,#f8efff 0%,#f0e0ff 48%,#d9b7ff 100%)}
+    .hero:before{content:"";position:absolute;width:570px;height:570px;border-radius:50%;background:rgba(255,255,255,.38);right:24%;top:-300px}.hero-copy{position:relative;z-index:2;max-width:650px}.eyebrow{color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:1.8px;font-size:12px}.hero h1{font-size:clamp(42px,5.2vw,70px);line-height:1.02;letter-spacing:-2.8px;margin:14px 0 12px;font-weight:900}.hero h1 span{display:block;color:var(--purple)}.hero h2{font-size:clamp(17px,2vw,23px);line-height:1.35;margin:0 0 14px;max-width:570px}.hero p{font-size:15px;line-height:1.7;color:#453753;max-width:490px}.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:25px}.secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border:2px solid var(--purple);border-radius:28px;color:var(--purple);font-weight:800;background:rgba(255,255,255,.72)}.launch-note{display:inline-flex;align-items:center;gap:7px;margin-top:18px;color:#5b3977;font-size:12px;font-weight:700}
+    .hero-art{position:relative;z-index:1;min-height:350px;display:flex;align-items:center;justify-content:center}.campus-scene{position:absolute;inset:45px 0 0 0;border-radius:46% 46% 0 0;background:linear-gradient(180deg,#b8d7ff,#f5d9ff 70%,#8dce8c);overflow:hidden;box-shadow:var(--shadow)}.campus-building{position:absolute;bottom:0;left:7%;right:7%;height:66%;background:linear-gradient(90deg,#d4b49d,#f0d8c1 17%,#d9bda6 18%,#f6dfc8 50%,#d7b69e 51%,#edcfb6);clip-path:polygon(8% 24%,50% 0,92% 24%,100% 100%,0 100%);border-top:8px solid #a98265}.campus-building:before{content:"";position:absolute;inset:34% 8% 0;background:repeating-linear-gradient(90deg,transparent 0 35px,rgba(104,64,45,.5) 36px 43px),repeating-linear-gradient(0deg,transparent 0 44px,rgba(104,64,45,.35) 45px 51px)}.campus-ground{position:absolute;bottom:0;height:20%;width:100%;background:linear-gradient(180deg,#9acb83,#528c53)}
+    .phone{position:relative;z-index:3;width:205px;height:365px;border:8px solid #17131e;border-radius:34px;background:#fff;box-shadow:0 25px 55px rgba(25,0,50,.3);transform:rotate(8deg);overflow:hidden}.phone-image-frame{width:205px;height:445px;border-width:7px;border-radius:34px;transform:rotate(8deg)}.phone-screen{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.hero-slogan{position:absolute;right:0;top:18px;color:var(--purple);font-size:25px;line-height:1.1;font-weight:900;font-style:italic;transform:rotate(-8deg);text-align:center}
+    .section{padding:40px clamp(18px,4vw,58px)}.section-heading{text-align:center;margin:0 auto 24px}.section-heading h2{font-size:27px;color:var(--purple);margin:0 0 7px;font-weight:900}.section-heading p{color:var(--muted);margin:0;font-size:14px}.features{background:#faf6ff}.feature-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.feature-card{background:#fff;border:1px solid #eee4f7;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 5px 14px rgba(60,0,100,.05);font-weight:700;font-size:13px;line-height:1.4}.feature-card .material-symbols-outlined{display:block;color:var(--purple2);font-size:37px;margin-bottom:9px}
+    .download-band{margin:34px clamp(18px,4vw,58px);padding:25px 30px;border-radius:23px;background:linear-gradient(110deg,#e9ccff,#f5eaff 62%,#d8b2ff);display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden}.download-copy{max-width:440px}.download-copy h2{font-size:27px;color:var(--purple);margin:0 0 9px}.download-copy p{line-height:1.6;color:#42334e;font-size:14px}.coming-soon{display:inline-flex;align-items:center;gap:8px;background:var(--purple);color:white;padding:10px 17px;border-radius:25px;font-weight:800;font-size:13px}.mini-phones{display:flex;align-items:flex-end;gap:10px;padding-right:8px;flex-wrap:nowrap}.mini-phone{width:94px;height:205px;flex:0 1 94px;border:5px solid #17131e;border-radius:20px;background:#fff;box-shadow:0 9px 20px #5a2b7840;overflow:hidden;transform:rotate(-4deg)}.mini-phone:nth-child(2){height:220px;transform:rotate(-1deg)}.mini-phone:nth-child(3){height:210px;transform:rotate(2deg)}.mini-phone:nth-child(4){height:220px;transform:rotate(5deg)}.mini-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+    .places-section{padding-top:10px}.places-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.view-all{background:var(--purple);color:#fff;border-radius:22px;padding:10px 17px;font-size:12px;font-weight:800}.search-wrapper{display:flex;align-items:center;max-width:390px;border:1px solid var(--line);border-radius:25px;padding:4px 8px 4px 15px;background:#fff}.search-input{border:0;outline:0;min-width:0;flex:1;padding:9px 4px}.search-btn-icon{border:0;background:var(--purple);color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer}.search-results{position:relative;z-index:5}.carousel-container{overflow:hidden}.carousel-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}.skeleton-track{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.skeleton-card{height:130px;border-radius:15px;background:linear-gradient(90deg,#f3eafa,#fff,#f3eafa);background-size:200% 100%;animation:shine 1.5s infinite}@keyframes shine{to{background-position:-200% 0}}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:8px clamp(18px,4vw,58px) 35px}.info-card{display:flex;gap:13px;align-items:flex-start;background:#f8f1ff;border:1px solid #f0e3fb;border-radius:18px;padding:20px}.info-card .material-symbols-outlined{color:var(--purple);font-size:29px}.info-card h3{margin:0 0 6px;color:#351052;font-size:16px}.info-card p{font-size:12px;line-height:1.6;margin:0 0 9px;color:#51465d}.text-link{color:var(--purple);font-weight:800;font-size:12px}
+    .site-footer{background:linear-gradient(100deg,#4c008d,#7900d2);color:#fff;padding:25px clamp(18px,4vw,58px) 15px}.footer-main{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-brand{display:flex;align-items:center;gap:12px;font-weight:850}.footer-brand img{width:48px;height:52px;object-fit:contain}.footer-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}.footer-links a:hover{text-decoration:underline}.footer-bottom{text-align:center;border-top:1px solid #ffffff35;margin-top:18px;padding-top:13px;font-size:11px;color:#f1dfff}
+    .panel-overlay,.menu-overlay{position:fixed;inset:0;background:#16052680;z-index:50;display:none}.panel-overlay.active,.menu-overlay.active{display:block}.details-panel{position:fixed;z-index:51;right:0;top:0;height:100%;width:min(470px,100%);background:#fff;transform:translateX(110%);transition:.3s;overflow:auto;box-shadow:var(--shadow)}.details-panel.active{transform:translateX(0)}.panel-header{display:flex;justify-content:flex-end;padding:16px}.btn-edit,.close-panel{border:0;background:#f3e8ff;color:var(--purple);padding:9px;border-radius:50%;cursor:pointer}.panel-body{padding:0 22px 25px}.details-title{color:var(--purple)}.details-image-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.details-image-grid img{width:100%;border-radius:12px}.details-description{line-height:1.7;color:var(--muted)}.edit-heading{color:var(--purple)}.edit-label{display:block;margin:12px 0 6px;font-weight:700}.edit-textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px}.edit-images-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.edit-image-slot{border:1px dashed #bd8be6;border-radius:12px;padding:15px;text-align:center;position:relative}.edit-file-input{width:100%}.edit-buttons{display:grid;gap:8px;margin-top:15px}.btn{border:0;padding:12px;border-radius:10px;cursor:pointer}.btn-save{background:var(--purple);color:#fff}.btn-cancel,.btn-reset{background:#f1e6fa;color:var(--purple)}
+    .toast-container{position:fixed;top:18px;right:18px;z-index:100}.image-viewer-overlay,.offline-overlay,.menu-overlay{display:none}.side-menu{display:none}
+    .ad-section{padding:8px clamp(18px,4vw,58px) 26px;background:#fff}.ad-container{max-width:1100px;margin:0 auto;padding:10px 14px 14px;border:1px solid #f0e5f8;border-radius:14px;background:#fff;min-height:105px;text-align:center}.ad-label{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#9888a5;margin:0 0 7px}
+    @media(max-width:1050px){.feature-grid{grid-template-columns:repeat(3,1fr)}.main-nav{gap:12px}.brand{min-width:220px}}
+    @media(max-width:720px){.site-header{height:68px;padding:0 16px}.brand{min-width:0}.brand img{width:39px;height:43px}.brand-name{font-size:17px}.brand-sub{font-size:10px}.main-nav,.contact-pill{display:none}.mobile-menu-btn{display:block}.main-nav.mobile-open{display:flex;position:absolute;top:68px;left:0;right:0;background:#fff;padding:15px 20px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.main-nav.mobile-open a{padding:12px}.hero{grid-template-columns:1fr;padding:42px 22px 20px}.hero h1{font-size:46px}.hero-art{min-height:300px}.campus-scene{inset:28px 5% 0}.phone{width:165px;height:295px}.phone-image-frame{width:155px;height:335px}.hero-slogan{right:2%;font-size:18px}.feature-grid{grid-template-columns:repeat(2,1fr)}.download-band{margin:22px 16px;padding:22px;display:block}.mini-phones{justify-content:center;margin-top:20px;gap:7px;padding:0}.mini-phone{width:clamp(62px,19vw,88px);height:160px;flex:0 1 clamp(62px,19vw,88px);border-width:4px;border-radius:15px}.mini-phone:nth-child(2),.mini-phone:nth-child(4){height:174px}.mini-phone:nth-child(3){height:164px}.places-toolbar{align-items:flex-start;flex-direction:column}.search-wrapper{width:100%;max-width:none}.carousel-track{grid-template-columns:repeat(2,minmax(0,1fr))}.skeleton-track{grid-template-columns:repeat(2,1fr)}.skeleton-card:nth-child(n+3){display:none}.info-grid{grid-template-columns:1fr;padding:8px 16px 25px}.footer-main{align-items:flex-start;flex-direction:column}.footer-links{gap:12px}.section{padding:32px 16px}.section-heading h2{font-size:23px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
 </head>
-
 <body>
-
-    <!-- ========== TOAST NOTIFICATION ========== -->
-    <div class="toast-container" id="toastContainer"></div>
-
-    <!-- ========== IMAGE FULL VIEW MODAL ========== -->
-    <div class="image-viewer-overlay" id="imageViewerOverlay">
-        <span class="material-symbols-outlined image-viewer-close" id="imageViewerClose">close</span>
-        <img src="" alt="Full View" id="imageViewerImg">
-    </div>
-
-    <!-- ========== OFFLINE / 404 OVERLAY ========== -->
-    <div class="offline-overlay" id="offlineOverlay">
-        <div class="offline-content">
-            <span class="offline-icon">🔌</span>
-            <h1>404</h1>
-            <h2>Page Not Found</h2>
-            <p>The page you're looking for doesn't exist or you're currently offline.</p>
-            <p class="offline-sub">Please check your internet connection and try again.</p>
-            <button class="btn btn-retry" onclick="location.reload()">
-                <span class="material-symbols-outlined">refresh</span>
-                Try Again
-            </button>
-        </div>
-    </div>
-
-    <!-- ========== TOP SECTION ========== -->
-    <section class="top-section">
-
-        <button class="floating-hamburger" id="hamburgerBtn" aria-label="Menu">
-            <span class="material-symbols-outlined">menu</span>
-        </button>
-
-        <div class="search-wrapper">
-            <input
-                type="text"
-                id="searchInput"
-                class="search-input"
-                placeholder="Search places . . ."
-                autocomplete="off"
-            >
-
-            <button class="search-btn-icon" id="searchBtnIcon" aria-label="Search">
-                <span class="material-symbols-outlined">search</span>
-            </button>
-        </div>
-
-        <div class="search-results" id="searchResults"></div>
-
-    </section>
-
-    <!-- ========== HERO GAP ========== -->
-    <div class="hero-gap">
-        <img src="images/university-logo.png"
-             alt="Sri Krishnadevaraya University"
-             class="university-logo">
-    </div>
-
-    <!-- ========== HAMBURGER MENU OVERLAY ========== -->
-    <div class="menu-overlay" id="menuOverlay"></div>
-
-    <!-- ========== SIDE MENU ========== -->
-    <nav class="side-menu" id="sideMenu">
-
-        <div class="menu-header">
-            <h2>Menu</h2>
-            <span class="material-symbols-outlined close-menu" id="closeMenu">close</span>
-        </div>
-
-        <ul class="menu-list">
-            <li>
-                <a href="index.html">
-                    <span class="material-symbols-outlined">home</span>
-                    Home
-                </a>
-            </li>
-
-            <li>
-                <a href="terms.html">
-                    <span class="material-symbols-outlined">description</span>
-                    Terms & Conditions
-                </a>
-            </li>
-
-            <li>
-                <a href="privacy.html">
-                    <span class="material-symbols-outlined">privacy_tip</span>
-                    Privacy Policy
-                </a>
-            </li>
-        </ul>
-
-        <div class="menu-bottom-toggle">
-            <div class="theme-toggle-item">
-                <span class="material-symbols-outlined">dark_mode</span>
-                <span id="themeText">Dark Mode</span>
-
-                <label class="toggle-switch">
-                    <input type="checkbox" id="themeToggle">
-                    <span class="toggle-slider"></span>
-                </label>
-            </div>
-        </div>
-
-    </nav>
-
-    <!-- ========== DETAILS PANEL ========== -->
-    <div class="panel-overlay" id="panelOverlay"></div>
-
-    <div class="details-panel" id="detailsPanel">
-
-        <div class="panel-header">
-
-            <button class="btn-edit" id="btnEdit" title="Edit this place">
-                <span class="material-symbols-outlined">edit</span>
-            </button>
-
-            <span class="material-symbols-outlined close-panel" id="closePanel">close</span>
-
-        </div>
-
-        <div class="panel-body">
-
-            <!-- View Mode -->
-            <div id="viewMode">
-
-                <div class="details-image-grid" id="detailsImageGrid"></div>
-
-                <h2 class="details-title" id="detailsTitle">Place Name</h2>
-
-                <p class="details-description" id="detailsDescription">
-                    Full description
-                </p>
-
-            </div>
-
-            <!-- Edit Mode -->
-            <div id="editMode" style="display: none;">
-
-                <h3 class="edit-heading">Edit Place</h3>
-
-                <label class="edit-label">Description</label>
-
-                <textarea
-                    id="editDescription"
-                    class="edit-textarea"
-                    rows="5"
-                    placeholder="Enter place description...">
-                </textarea>
-
-                <label class="edit-label">
-                    Images (click to change — add in order 1→4)
-                </label>
-
-                <div class="edit-images-grid" id="editImagesGrid">
-
-                    <div class="edit-image-slot" data-slot="0">
-                        <input type="file" accept="image/*" class="edit-file-input" data-slot="0">
-                        <span class="material-symbols-outlined">add_photo_alternate</span>
-                        <span>Image 1</span>
-                    </div>
-
-                    <div class="edit-image-slot" data-slot="1">
-                        <input type="file" accept="image/*" class="edit-file-input" data-slot="1">
-                        <span class="material-symbols-outlined">add_photo_alternate</span>
-                        <span>Image 2</span>
-                    </div>
-
-                    <div class="edit-image-slot" data-slot="2">
-                        <input type="file" accept="image/*" class="edit-file-input" data-slot="2">
-                        <span class="material-symbols-outlined">add_photo_alternate</span>
-                        <span>Image 3</span>
-                    </div>
-
-                    <div class="edit-image-slot" data-slot="3">
-                        <input type="file" accept="image/*" class="edit-file-input" data-slot="3">
-                        <span class="material-symbols-outlined">add_photo_alternate</span>
-                        <span>Image 4</span>
-                    </div>
-
-                </div>
-
-                <div class="edit-buttons">
-
-                    <button class="btn btn-save" id="btnSave">
-                        <span class="material-symbols-outlined">save</span>
-                        Save Changes
-                    </button>
-
-                    <button class="btn btn-cancel" id="btnCancel">
-                        <span class="material-symbols-outlined">close</span>
-                        Cancel
-                    </button>
-
-                    <button class="btn btn-reset" id="btnReset">
-                        <span class="material-symbols-outlined">restart_alt</span>
-                        Reset to Original
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- ========== EXPLORE PLACES TITLE ========== -->
-    <div class="explore-title-wrapper">
-        <h2 class="explore-title">Places :)</h2>
-    </div>
-
-    <!-- ========== CAROUSEL SECTION ========== -->
-    <section class="carousel-section">
-
-        <div class="carousel-container">
-
-            <div class="skeleton-track" id="skeletonTrack">
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-            </div>
-
-            <div class="carousel-track" id="carouselTrack" style="display: none;"></div>
-
-        </div>
-
-    </section>
-
-    <!-- ========== RESPONSIVE BANNER AD ========== -->
-    <!-- Your Ad Unit ID: 1179543549 -->
-
-    <section class="ad-section">
-
-        <div class="ad-container">
-
-            <p class="ad-label">Advertisement</p>
-
-            <ins class="adsbygoogle"
-                 style="display:block; width:100%;"
-                 data-ad-client="ca-pub-7136110980206454"
-                 data-ad-slot="1179543549"
-                 data-ad-format="auto"
-                 data-full-width-responsive="true">
-            </ins>
-
-            <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-
-        </div>
-
-    </section>
-
-    <!-- ========== FOOTER ========== -->
-    <footer class="site-footer">
-
-        <p>&copy; 2025 SKU Campus Companion. All rights reserved.</p>
-
-        <p style="margin-top: 4px;">
-
-            <a href="terms.html"
-               style="color: var(--accent); text-decoration: none;">
-                Terms & Conditions
-            </a>
-
-            |
-
-            <a href="privacy.html"
-               style="color: var(--accent); text-decoration: none;">
-                Privacy Policy
-            </a>
-
-        </p>
-
-    </footer>
-
-    <!-- ========== WEBSITE JAVASCRIPT ========== -->
-    <script src="script.js"></script>
-
-</body>
-</html>
+  <header class="site-header">
+    <a class="brand" href="#home"><img src="images/university-logo.png" alt="S.K.U emblem"><span><span class="brand-name">S.K.U Campus App</span><span class="brand-sub">Sri Krishnadevaraya University</span></span></a>
+    <nav class="main-nav" id="mainNav"><a class="nav-active" href="#home">Home</a><a href="#places">Explore Campus</a><a href="#about">About Us</a><a href="#download">Download App</a><a href="privacy.html">Privacy</a><a href="#support">Support</a></nav>
+    <a class="contact-pill" href="mailto:sameerbaba03@gmail.com"><span class="material-symbols-outlined">mail</span> Contact</a>
+    <button class="mobile-menu-btn" id="hamburgerBtn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+  </header>
+  <main id="home">
+    <section class="hero"><div class="hero-copy"><div class="eyebrow">Your university, connected</div><h1>Welcome to <span>S.K.U Campus App</span></h1><h2>Your Complete Campus Guide for Sri Krishnadevaraya University, Anantapuramu</h2><p>Explore campus places, find directions, and stay connected with useful university information — all in one app.</p><div class="hero-actions"><a class="primary-btn" href="#download"><span class="material-symbols-outlined">download</span> App Launching Soon</a><a class="secondary-btn" href="#places"><span class="material-symbols-outlined">location_on</span> Explore Campus</a></div><div class="launch-note"><span class="material-symbols-outlined">schedule</span> Google Play release coming soon</div></div><div class="hero-art"><div class="campus-scene"><div class="campus-building"></div><div class="campus-ground"></div></div><div class="phone phone-image-frame"><img src="images/app-screens/hero-auth.webp" alt="S.K.U Campus App welcome screen" class="phone-screen" loading="eager"></div><div class="hero-slogan">Explore<br>Discover<br>Connect...</div></div></section>
+    <section class="section features"><div class="section-heading"><h2>App Features</h2><p>Everything you need to explore and navigate the campus.</p></div><div class="feature-grid"><div class="feature-card"><span class="material-symbols-outlined">location_on</span>Campus Map<br>& Navigation</div><div class="feature-card"><span class="material-symbols-outlined">account_balance</span>Places Directory<br>Campus Locations</div><div class="feature-card"><span class="material-symbols-outlined">search</span>Search & Find<br>Nearby Places</div><div class="feature-card"><span class="material-symbols-outlined">alt_route</span>Get Directions<br>with Route</div><div class="feature-card"><span class="material-symbols-outlined">notifications_active</span>Latest Updates<br>& Notifications</div><div class="feature-card"><span class="material-symbols-outlined">qr_code_2</span>QR Support<br>at Places</div></div></section>
+    <section class="download-band" id="download"><div class="download-copy"><h2>Download the App Soon!</h2><p>The S.K.U Campus App is being prepared for its official release. Check back here for the Google Play Store link and latest updates.</p><span class="coming-soon"><span class="material-symbols-outlined">campaign</span> Coming Soon on Google Play</span></div><div class="mini-phones" aria-label="App screenshots"><div class="mini-phone"><img src="images/app-screens/contacts.webp" alt="Important university contacts screen" loading="lazy"></div><div class="mini-phone"><img src="images/app-screens/explore-campus.webp" alt="Explore campus map screen" loading="lazy"></div><div class="mini-phone"><img src="images/app-screens/all-places.webp" alt="All campus places screen" loading="lazy"></div><div class="mini-phone"><img src="images/app-screens/directions.webp" alt="Campus directions and navigation screen" loading="lazy"></div></div></section>
+    <section class="section places-section" id="places"><div class="places-toolbar"><div class="section-heading" style="margin:0;text-align:left"><h2>Explore Campus Places</h2><p>Discover important places in S.K.U campus.</p></div><a class="view-all" href="#places">View All Places →</a></div><div class="search-wrapper" style="margin:18px 0 15px"><input type="text" id="searchInput" class="search-input" placeholder="Search campus places..." autocomplete="off"><button class="search-btn-icon" id="searchBtnIcon" aria-label="Search"><span class="material-symbols-outlined">search</span></button></div><div class="search-results" id="searchResults"></div><div class="carousel-container"><div class="skeleton-track" id="skeletonTrack"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div><div class="carousel-track" id="carouselTrack" style="display:none"></div></div></section>
+    <section class="ad-section" aria-label="Advertisement"><div class="ad-container"><p class="ad-label">Advertisement</p><ins class="adsbygoogle" style="display:block;width:100%;min-height:90px" data-ad-client="ca-pub-7136110980206454" data-ad-slot="1179543549" data-ad-format="auto" data-full-width-responsive="true"></ins></div></section><script>(window.adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    <section class="info-grid"><article class="info-card" id="about"><span class="material-symbols-outlined">info</span><div><h3>About S.K.U Campus App</h3><p>Designed to help students, visitors and staff explore Sri Krishnadevaraya University campus easily and conveniently.</p><a class="text-link" href="#home">Learn More →</a></div></article><article class="info-card"><span class="material-symbols-outlined">verified_user</span><div><h3>Privacy & Terms</h3><p>Read how the app handles information and the conditions for using its services.</p><a class="text-link" href="privacy.html">Read More →</a></div></article><article class="info-card" id="support"><span class="material-symbols-outlined">support_agent</span><div><h3>Need Help?</h3><p>Have questions or suggestions? Contact the S.K.U Campus App support team.</p><a class="text-link" href="mailto:sameerbaba03@gmail.com">Contact Us →</a></div></article></section>
+  </main>
+  <footer class="site-footer"><div class="footer-main"><div class="footer-brand"><img src="images/university-logo.png" alt=""><span>S.K.U Campus App<br><small style="font-weight:400">Sri Krishnadevaraya University, Anantapuramu</small></span></div><nav class="footer-links"><a href="#home">Home</a><a href="#places">Explore Campus</a><a href="#about">About Us</a><a href="#download">Download App</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="mailto:sameerbaba03@gmail.com">Contact</a><a href="delete-account.html">Delete Account</a></nav></div><div class="footer-bottom">© 2026 S.K.U Campus App. All rights reserved. &nbsp; | &nbsp; Made with care for S.K.U.</div></footer>
+  <div class="panel-overlay" id="panelOverlay"></div><div class="details-panel" id="detailsPanel"><div class="panel-header"><button class="btn-edit" id="btnEdit" title="Edit this place"><span class="material-symbols-outlined">edit</span></button><span class="material-symbols-outlined close-panel" id="closePanel">close</span></div><div class="panel-body"><div id="viewMode"><div class="details-image-grid" id="detailsImageGrid"></div><h2 class="details-title" id="detailsTitle">Place Name</h2><p class="details-description" id="detailsDescription">Full description</p></div><div id="editMode" style="display:none"><h3 class="edit-heading">Edit Place</h3><label class="edit-label">Description</label><textarea id="editDescription" class="edit-textarea" rows="5"></textarea><label class="edit-label">Images</label><div class="edit-images-grid" id="editImagesGrid"><div class="edit-image-slot" data-slot="0"><input type="file" accept="image/*" class="edit-file-input" data-slot="0"><span>Image 1</span></div><div class="edit-image-slot" data-slot="1"><input type="file" accept="image/*" class="edit-file-input" data-slot="1"><span>Image 2</span></div><div class="edit-image-slot" data-slot="2"><input type="file" accept="image/*" class="edit-file-input" data-slot="2"><span>Image 3</span></div><div class="edit-image-slot" data-slot="3"><input type="file" accept="image/*" class="edit-file-input" data-slot="3"><span>Image 4</span></div></div><div class="edit-buttons"><button class="btn btn-save" id="btnSave">Save Changes</button><button class="btn btn-cancel" id="btnCancel">Cancel</button><button class="btn btn-reset" id="btnReset">Reset to Original</button></div></div></div></div>
+  <div class="toast-container" id="toastContainer"></div><div class="offline-overlay" id="offlineOverlay"><div><h1>Connection unavailable</h1><p>Please check your internet connection and try again.</p><button onclick="location.reload()">Try Again</button></div></div><div class="image-viewer-overlay" id="imageViewerOverlay"><button id="imageViewerClose" aria-label="Close image">Close</button><img id="imageViewerImg" src="" alt="Full view"></div>
+  <div class="menu-overlay" id="menuOverlay"></div><nav class="side-menu" id="sideMenu"><div class="menu-header"><h2>Menu</h2><button id="closeMenu" type="button">Close</button></div><ul class="menu-list"><li><a href="#home">Home</a></li><li><a href="terms.html">Terms & Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul><div class="menu-bottom-toggle"><label><input type="checkbox" id="themeToggle"> Dark Mode</label><span id="themeText">Dark Mode</span></div></nav>
+  <script src="script.js"></script><script>document.getElementById('hamburgerBtn')?.addEventListener('click',()=>document.getElementById('mainNav')?.classList.toggle('mobile-open'));document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mainNav')?.classList.remove('mobile-open')));</script>
+</body></html>
