@@ -370,11 +370,12 @@ function performSearch() {
     searchResults.innerHTML = '';
     if (query.length === 0) { searchResults.classList.remove('active'); return; }
     
-    const filtered = places.filter(place => 
-        place.name.toLowerCase().includes(query) ||
-        place.shortDescription.toLowerCase().includes(query) ||
-        place.fullDescription.toLowerCase().includes(query)
-    );
+    const filtered = places.filter(place => {
+        const name = String(place.name || '').toLowerCase();
+        const shortDescription = String(place.shortDescription || '').toLowerCase();
+        const fullDescription = String(place.fullDescription || '').toLowerCase();
+        return name.includes(query) || shortDescription.includes(query) || fullDescription.includes(query);
+    });
     
     if (filtered.length > 0) {
         const fragment = document.createDocumentFragment();
@@ -400,7 +401,7 @@ function performSearch() {
 searchInput.addEventListener('input', performSearch);
 searchBtnIcon.addEventListener('click', performSearch);
 searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') performSearch(); });
-document.addEventListener('click', (e) => { if (!e.target.closest('.top-section')) searchResults.classList.remove('active'); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.places-section .search-wrapper') && !e.target.closest('#searchResults')) searchResults.classList.remove('active'); });
 
 // ============================================
 // HAMBURGER MENU
