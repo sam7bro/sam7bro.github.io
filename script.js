@@ -400,7 +400,8 @@ function performSearch() {
 
 searchInput.addEventListener('input', performSearch);
 searchBtnIcon.addEventListener('click', performSearch);
-searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') performSearch(); });
+searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); performSearch(); } if (e.key === 'Escape') searchResults.classList.remove('active'); });
+searchResults.addEventListener('click', (e) => e.stopPropagation());
 document.addEventListener('click', (e) => { if (!e.target.closest('.places-section .search-wrapper') && !e.target.closest('#searchResults')) searchResults.classList.remove('active'); });
 
 // ============================================
